@@ -1,91 +1,67 @@
 # ConnectaTel Customer Analysis
 
-# Project Objective
+Exploratory data analysis of the customer base of ConnectaTel, a telecommunications company in Latin America (usage data recorded during 2024). Built with Python (pandas, seaborn, matplotlib) as part of the TripleTen Data Analyst program.
 
-As a data analyst, the objective of this project is to evaluate the **behavior of ConnectaTel's customers**, a telecommunications company in Latin America, with data recorded through the year **2024**.
+> **Resumen (ES):** análisis exploratorio del uso de mensajes, llamadas y minutos por usuario de ConnectaTel: limpieza de datos, perfil de uso por usuario, distribuciones, detección de outliers y segmentación por nivel de uso y edad.
 
-The analysis aims to:
+## Objective
+
 - Clean and validate the quality of the available data.
 - Build a per-user usage profile (messages, calls, minutes).
 - Segment customers by **usage level** and **age**.
-- Translate the findings into **actionable recommendations** for the business, focused on plan offerings and commercial opportunities.
+- Support recommendations on plan offerings and commercial opportunities.
 
-  # Datasets Used
+## Repository Structure
 
-  | File | Description |
-  |---|---|
-  | `plans.csv` | Information on current plans: price, included minutes, included GB, cost per extra unit. |
-  | `users_latam.csv` | User data: name, age, city, plan, registration date, and churn date. |
-  | `usage.csv` | Per-user usage log: calls (duration) and messages (length), with date and event type. |
+```
+telecom_analysis/
+├── datasets/
+│   ├── plans.csv
+│   ├── users_latam.csv
+│   └── usage.csv
+├── notebooks/
+│   └── Project-ConnectaTel_corregido.ipynb
+└── README.md
+```
 
-  **Note:** Files are loaded from the `/datasets/` folder within the execution environment.
+| File | Description |
+|---|---|
+| `plans.csv` | Plan details: price, included minutes and GB, cost per extra unit. |
+| `users_latam.csv` | Users: name, age, city, plan, registration date, churn date. |
+| `usage.csv` | Usage log: calls (duration) and messages (length), with date and event type. |
 
-  # Analysis Stages
+## Analysis Stages
 
-  1. **Loading and exploration** — reading the 3 datasets, reviewing shape (`shape`), data types, and overall structure (`.info()`).
-  2. **Identifying data quality issues** — null values, sentinels (`-999` in `age`, `"?"` in `city`), and out-of-range dates (impossible years like 2026).
-  3. **Basic data cleaning** — imputing sentinels, standardizing dates, and verifying MAR (Missing At Random) nulls in `duration` and `length` based on event type (`call`/`text`).
-  4. **Usage statistics per user** — aggregating `usage` by `user_id` (number of messages, calls, and total minutes) and merging with the user profile.
-  5. **Distribution and outlier visualization** — histograms per key variable (age, messages, calls, minutes) and boxplots to detect extreme values using the IQR method.
-  6. **Customer segmentation** — classification into usage groups (`Bajo uso`, `Uso medio`, `Alto uso`) and age groups (`Joven`, `Adulto`, `Adulto Mayor`).
-  7. **Executive insight** — translating findings into conclusions and business recommendations for stakeholders.
- 
-  # How to Run the Notebook
+1. **Data loading and inspection** (`shape`, dtypes, `.info()`).
+2. **Data quality issues**: nulls, sentinel values (`-999` in `age`, `"?"` in `city`) and out-of-range dates.
+3. **Basic cleaning**: handling sentinels, standardizing dates, checking nulls in `duration` and `length` by event type.
+4. **Per-user usage statistics**: messages, calls and call minutes aggregated by `user_id` and merged with the user profile.
+5. **Distributions and outliers**: histograms by plan and boxplots; IQR limits.
+6. **Segmentation**: usage groups (`Bajo uso`, `Uso medio`, `Alto uso`) and age groups.
 
-  1. Open the `Project-ConnectaTel.ipynb` file in Google Colab (https://colab.research.google.com/) or in a local Jupyter environment.
-  2. Make sure the files `plans.csv`, `users_latam.csv`, and `usage.csv` are available at the `/datasets/` path (upload them manually if using Colab, or adjust the path if working locally).
-  3. Install the required dependencies if you don't already have them: `pip install pandas numpy seaborn matplotlib`.
-  4. Run the cells in order, top to bottom (`Runtime → Run all` in Colab, or `Kernel → Restart & Run All` in Jupyter).
-    
-  # Reproduction Guide
+## Results Obtained in the Notebook
 
-   - The notebook is sequential: each step depends on the transformations made in the previous step (cleaning → aggregation → segmentation → visualization).
-   - No credentials or external connections are required; all processing is local on the three CSV files.
-   - If the source datasets are updated, simply re-run the full notebook to regenerate the updated metrics, charts, and segments.
-       
-          ---
+- The merged user profile contains **3,999 users**.
+- Plan mix: **64.9% Basico** and **35.1% Premium**.
+- Age shows no outliers. Messages, calls and call minutes do have outliers under the IQR rule (upper limits: 11.5 messages, 10.5 calls, 61.9 minutes per user).
+- Call minutes are right-skewed. Basico-plan users show a higher proportion of messages and call minutes than Premium users in the plots.
+- Users were classified into usage and age segments (stage 6).
 
-     # Análisis ConnectaTel
+## Status
 
-      # Objetivo del proyecto
+The notebook is complete through the outlier analysis and the creation of the segmentation columns. The segment-level comparison and the executive summary for stakeholders (final stage of the template) are **not yet completed**, so this repository does not include business recommendations.
 
-         Como analista de datos, el objetivo de este proyecto es evaluar el **comportamiento de los clientes** de ConnectaTel, una empresa de telecomunicaciones en Latinoamérica, con información registrada hasta el año **2024**.
+## How to Run
 
-         El análisis busca:
-         - Limpiar y validar la calidad de los datos disponibles.
-         - Construir un perfil de uso por usuario (mensajes, llamadas, minutos).
-         - Segmentar a los clientes por **nivel de uso** y **edad**.
-         - Traducir los hallazgos en **recomendaciones accionables** para el negocio, orientadas a la oferta de planes y oportunidades comerciales.
-         
-     # Datasets utilizados
+```bash
+git clone https://github.com/erixamora/telecom_analysis.git
+cd telecom_analysis
+pip install pandas seaborn matplotlib numpy notebook
+jupyter notebook notebooks/Project-ConnectaTel_corregido.ipynb
+```
 
-           | Archivo | Descripción |
-           |---|---|
-           | `plans.csv` | Información de los planes actuales: precio, minutos incluidos, GB incluidos, costo por extra. |
-           | `users_latam.csv` | Datos de los usuarios: nombre, edad, ciudad, plan, fecha de registro y de baja (churn). |
-           | `usage.csv` | Registro de uso por usuario: llamadas (duración) y mensajes (longitud), con fecha y tipo de evento. |
+The notebook loads data from `/datasets/...` (the path used on the TripleTen platform). To run it locally, change those paths to `../datasets/plans.csv`, `../datasets/users_latam.csv` and `../datasets/usage.csv`.
 
-           **Nota:** Los archivos se cargan desde la carpeta `/datasets/` dentro del entorno de ejecución.
+## Author
 
-     # Etapas del análisis
-
-          1. **Carga y exploración** — lectura de los 3 datasets, revisión de forma (`shape`), tipos de datos y estructura general (`.info()`).
-          2. **Identificación de problemas de calidad de datos** — valores nulos, sentinels (`-999` en `age`, `"?"` en `city`), y fechas fuera de rango (años imposibles como 2026).
-          3. **Limpieza básica de datos** — imputación de sentinels, estandarización de fechas y verificación de nulos MAR (Missing At Random) en `duration` y `length` según el tipo de evento (`call`/`text`).
-          4. **Estadísticas de uso por usuario** — agregación de `usage` por `user_id` (cantidad de mensajes, llamadas y minutos totales) y combinación con el perfil de usuario.
-          5. **Visualización de distribuciones y outliers** — histogramas por variable clave (edad, mensajes, llamadas, minutos) y boxplots para detectar valores extremos mediante el método IQR.
-          6. **Segmentación de clientes** — clasificación en grupos de uso (`Bajo uso`, `Uso medio`, `Alto uso`) y de edad (`Joven`, `Adulto`, `Adulto Mayor`).
-          7. **Insight ejecutivo** — traducción de los hallazgos en conclusiones y recomendaciones de negocio para stakeholders.
-           
-     # Cómo ejecutar el notebook
-
-          1. Abre el archivo `Project-ConnectaTel.ipynb` en Google Colab (https://colab.research.google.com/) o en un entorno Jupyter local.
-          2. Asegúrate de que los archivos `plans.csv`, `users_latam.csv` y `usage.csv` estén disponibles en la ruta `/datasets/` (súbelos manualmente si usas Colab, o ajusta la ruta si trabajas en local).
-          3. Instala las dependencias necesarias si no las tienes: `pip install pandas numpy seaborn matplotlib`.
-          4. Ejecuta las celdas en orden, de arriba hacia abajo (`Runtime → Run all` en Colab, o `Kernel → Restart & Run All` en Jupyter).
-              
-     # Guía de reproducción
-
-          - El notebook es secuencial: cada paso depende de las transformaciones realizadas en el paso anterior (limpieza → agregación → segmentación → visualización).
-          - No se requieren credenciales ni conexiones externas; todo el procesamiento es local sobre los tres archivos CSV.
-          - Si se actualizan los datasets de origen, basta con volver a correr el notebook completo para regenerar las métricas, gráficos y segmentos actualizados.
+Eric Zamora — [GitHub](https://github.com/erixamora) · [LinkedIn](https://www.linkedin.com/in/erixamora/)
